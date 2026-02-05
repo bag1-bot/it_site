@@ -1,0 +1,57 @@
+//required
+$padding:4px;
+.toggle{
+    position: relative;
+    width: 60px;
+    height: 30px;
+    background-color: hsla(0,0%,100%,.25);
+    backdrop-filter: blur(0px);
+    border-radius: 20px;
+    padding:$padding;
+    cursor: pointer;
+    z-index: 100;
+    img{
+        position: absolute;
+        top:$padding;
+        &.en{
+            left:$padding;
+        }
+        &.fr{
+            left:30px+$padding;
+            transform: rotate(360deg);
+        }
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        object-fit: cover;
+        transition: all .2s ease-in-out;
+    }
+}
+.noselect {
+    -webkit-touch-callout: none; /* iOS Safari */
+      -webkit-user-select: none; /* Safari */
+       -khtml-user-select: none; /* Konqueror HTML */
+         -moz-user-select: none; /* Old versions of Firefox */
+          -ms-user-select: none; /* Internet Explorer/Edge */
+              user-select: none; /* Non-prefixed version, currently
+                                    supported by Chrome, Edge, Opera and Firefox */
+}
+
+//for codepen display
+.toggle{
+  transform:scale(2);
+}
+body{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  flex-direction:column;
+  align-items:center;
+  background-color:#93E5AB;
+  margin:0;
+  padding:0;
+ 
+}
+
+ 

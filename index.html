@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Разработка сайтов, ботов, парсеров и Telegram Mini Apps</title>
+
+  <!-- Favicon (можно заменить своим) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F15A22'/%3E%3Cstop offset='1' stop-color='%230A0E27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M18 44L28 18h8l10 26h-7l-2-6H27l-2 6h-7zm11-12h8l-4-12h-.2L29 32z' fill='white'/%3E%3C/svg%3E" />
+
+  <!-- Adobe Fonts: Adelle Sans (замени XXXXXXX на ID своего кита) -->
+  <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css" />
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Liquid gradient styles -->
+  <link rel="stylesheet" href="./interactive-liquid-gradient-using-three-js/dist/style.css" />
+
+  <!-- Main styles -->
+  <link rel="stylesheet" href="./assets/css/main.css" />
+</head>
+
+<body>
+  <!-- Three.js canvas появится здесь как фон -->
+
+  <!-- Скрытый/технический блок для совместимости с скриптом градиента -->
+  <div class="d-none">
+    <button class="toggle-adjuster-btn" id="toggleAdjusterBtn">Adjust Colors</button>
+    <div class="color-adjuster-panel" id="colorAdjusterPanel">
+      <div class="color-adjuster-header">
+        <h3 class="color-adjuster-title">Color Adjuster</h3>
+        <button class="color-adjuster-close" id="closeAdjusterBtn">×</button>
+      </div>
+      <div class="color-picker-group">
+        <div class="color-picker-label">
+          <span>Color 1</span>
+        </div>
+        <div class="color-picker-wrapper">
+          <input type="color" class="color-picker-input" id="colorPicker1" data-color="1" />
+          <input type="text" class="color-value-display" id="colorValue1" readonly />
+          <button class="copy-btn" data-copy="1">Copy</button>
+        </div>
+      </div>
+      <div class="color-picker-group">
+        <div class="color-picker-label">
+          <span>Color 2</span>
+        </div>
+        <div class="color-picker-wrapper">
+          <input type="color" class="color-picker-input" id="colorPicker2" data-color="2" />
+          <input type="text" class="color-value-display" id="colorValue2" readonly />
+          <button class="copy-btn" data-copy="2">Copy</button>
+        </div>
+      </div>
+      <div class="color-picker-group">
+        <div class="color-picker-label">
+          <span>Color 3</span>
+        </div>
+        <div class="color-picker-wrapper">
+          <input type="color" class="color-picker-input" id="colorPicker3" data-color="3" />
+          <input type="text" class="color-value-display" id="colorValue3" readonly />
+          <button class="copy-btn" data-copy="3">Copy</button>
+        </div>
+      </div>
+      <div class="color-picker-group">
+        <div class="color-picker-label">
+          <span>Color 4</span>
+        </div>
+        <div class="color-picker-wrapper">
+          <input type="color" class="color-picker-input" id="colorPicker4" data-color="4" />
+          <input type="text" class="color-value-display" id="colorValue4" readonly />
+          <button class="copy-btn" data-copy="4">Copy</button>
+        </div>
+      </div>
+      <div class="color-picker-group">
+        <div class="color-picker-label">
+          <span>Color 5</span>
+        </div>
+        <div class="color-picker-wrapper">
+          <input type="color" class="color-picker-input" id="colorPicker5" data-color="5" />
+          <input type="text" class="color-value-display" id="colorValue5" readonly />
+          <button class="copy-btn" data-copy="5">Copy</button>
+        </div>
+      </div>
+      <div class="color-picker-group">
+        <div class="color-picker-label">
+          <span>Color 6</span>
+        </div>
+        <div class="color-picker-wrapper">
+          <input type="color" class="color-picker-input" id="colorPicker6" data-color="6" />
+          <input type="text" class="color-value-display" id="colorValue6" readonly />
+          <button class="copy-btn" data-copy="6">Copy</button>
+        </div>
+      </div>
+      <div class="color-adjuster-actions">
+        <button class="export-btn" id="exportAllBtn">Export All Colors</button>
+      </div>
+    </div>
+    <div class="custom-cursor" id="customCursor"></div>
+  </div>
+
+  <!-- Контент сайта -->
+  <header class="main-header fixed-top">
+    <div class="nav-glass-wrapper">
+      <div class="glass-container glass-container--rounded glass-container--nav">
+        <div class="glass-filter"></div>
+        <div class="glass-overlay"></div>
+        <div class="glass-specular"></div>
+        <div class="glass-content glass-content--nav">
+          <nav class="navbar navbar-expand-lg navbar-dark bg-transparent nav-glass">
+            <div class="container">
+              <a class="navbar-brand fw-semibold" href="#">
+                <span data-i18n="brand.name">BogDev</span><span class="text-accent">.studio</span>
+              </a>
+              <div class="d-flex align-items-center ms-auto d-lg-none">
+                <button
+                  class="navbar-toggler me-1"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#mainNavbar"
+                  aria-controls="mainNavbar"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation"
+                >
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+                <button
+                  class="lang-toggle d-inline-flex d-lg-none me-1"
+                  type="button"
+                  aria-label="Switch language"
+                >
+                  <img
+                    class="lang-flag"
+                    src="https://flagicons.lipis.dev/flags/4x3/ru.svg"
+                    alt="Русский"
+                  />
+                </button>
+                <button
+                  class="theme-toggle d-inline-flex d-lg-none"
+                  type="button"
+                  aria-label="Переключить цветовую тему фона"
+                ></button>
+              </div>
+              <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link" href="#services" data-i18n="nav.services">Услуги</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#cases" data-i18n="nav.cases">Кейсы</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#process" data-i18n="nav.process">Как работаем</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#benefits" data-i18n="nav.benefits">Преимущества</a>
+                  </li>
+                </ul>
+                <div class="d-flex ms-lg-3 gap-2 align-items-center">
+                  <a
+                    href="https://t.me/your_telegram"
+                    target="_blank"
+                    class="btn btn-accent btn-sm"
+                  >
+                    <span data-i18n="nav.telegram">Написать в Telegram</span>
+                  </a>
+                  <button
+                    class="lang-toggle d-none d-lg-inline-flex"
+                    type="button"
+                    aria-label="Switch language"
+                  >
+                    <img
+                      class="lang-flag"
+                      src="https://flagicons.lipis.dev/flags/4x3/ru.svg"
+                      alt="Русский"
+                    />
+                  </button>
+                  <button
+                    class="theme-toggle d-none d-lg-inline-flex"
+                    type="button"
+                    aria-label="Переключить цветовую тему фона"
+                  ></button>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- Hero -->
+    <section class="hero-section d-flex align-items-center" id="top">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 col-xl-8">
+            <div class="hero-content-wrapper">
+              <div class="hero-badge fade-in-on-scroll">
+                <span class="badge-pill" data-i18n="hero.badge">Сайты • Боты • Парсеры • Telegram Mini Apps</span>
+              </div>
+              <h1 class="hero-title fade-in-on-scroll">
+                <span data-i18n="hero.title">
+                  Разрабатываю IT‑решения, которые приносят деньги, а не проблемы
+                </span>
+              </h1>
+              <p class="hero-subtitle fade-in-on-scroll">
+                <span data-i18n="hero.subtitle">
+                  Помогаю предпринимателям и продуктовым командам быстро запускать рабочие
+                  сервисы: от лендингов и внутренних CRM до Telegram‑ботов, парсеров и mini apps.
+                  Без «пропаданий» и бесконечных правок.
+                </span>
+              </p>
+              <div class="hero-actions fade-in-on-scroll">
+                <a
+                  href="https://t.me/your_telegram"
+                  target="_blank"
+                  class="btn btn-accent btn-lg me-2"
+                >
+                  <span data-i18n="hero.cta.telegram">Обсудить задачу в Telegram</span>
+                </a>
+                <a
+                  href="mailto:you@example.com?subject=Проект%20по%20разработке"
+                  class="btn btn-outline-light btn-lg"
+                >
+                  <span data-i18n="hero.cta.email">Написать на почту</span>
+                </a>
+              </div>
+              <div class="hero-meta fade-in-on-scroll">
+                <div class="meta-item">
+                  <span class="meta-label" data-i18n="hero.meta1.label">В срок</span>
+                  <span class="meta-value" data-i18n="hero.meta1.value">фиксирую дедлайны и SLA по связи</span>
+                </div>
+                <div class="meta-item">
+                  <span class="meta-label" data-i18n="hero.meta2.label">Под ключ</span>
+                  <span class="meta-value" data-i18n="hero.meta2.value">от идеи и прототипа до запуска и поддержки</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section-spacing" id="services">
+      <div class="container">
+        <div class="section-header text-center fade-in-on-scroll">
+          <h2 data-i18n="services.title">Что я делаю</h2>
+          <p data-i18n="services.subtitle">
+            Объединяю разработку, продуктовое мышление и автоматизацию,
+            чтобы вы получали понятный и измеримый результат.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 fade-in-on-scroll">
+            <div class="info-card">
+              <h3 data-i18n="services.card1.title">Сайты и лендинги</h3>
+              <p data-i18n="services.card1.text">
+                Быстрые и адаптивные сайты на современных технологиях. Упор на конверсию,
+                понятную структуру и скорость загрузки.
+              </p>
+              <ul class="info-list">
+                <li data-i18n="services.card1.li1">Продающие лендинги под офферы</li>
+                <li data-i18n="services.card1.li2">Многостраничные сайты и порталы</li>
+                <li data-i18n="services.card1.li3">Интеграции с CRM и аналитикой</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 fade-in-on-scroll">
+            <div class="info-card">
+              <h3 data-i18n="services.card2.title">Telegram‑боты</h3>
+              <p data-i18n="services.card2.text">
+                Боты, которые реально разгружают команду: заявки, оплаты, уведомления,
+                обучение и поддержка клиентов.
+              </p>
+              <ul class="info-list">
+                <li data-i18n="services.card2.li1">Боты для продаж и воронок</li>
+                <li data-i18n="services.card2.li2">Поддержка и FAQ 24/7</li>
+                <li data-i18n="services.card2.li3">Интеграции с внешними сервисами</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 fade-in-on-scroll">
+            <div class="info-card">
+              <h3 data-i18n="services.card3.title">Парсеры и автоматизация</h3>
+              <p data-i18n="services.card3.text">
+                Сбор данных, мониторинг конкурентов, отчёты и уведомления —
+                чтобы вы принимали решения на основе цифр, а не интуиции.
+              </p>
+              <ul class="info-list">
+                <li data-i18n="services.card3.li1">Мониторинг цен и ассортимента</li>
+                <li data-i18n="services.card3.li2">Отчёты по KPI и показателям</li>
+                <li data-i18n="services.card3.li3">Интеграция с Google Sheets / CRM</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 fade-in-on-scroll">
+            <div class="info-card">
+              <h3 data-i18n="services.card4.title">Telegram Mini Apps</h3>
+              <p data-i18n="services.card4.text">
+                Лёгкие web‑приложения внутри Telegram с нативным UX:
+                личные кабинеты, витрины, дэшборды и сервисы.
+              </p>
+              <ul class="info-list">
+                <li data-i18n="services.card4.li1">Mini apps под ваши процессы</li>
+                <li data-i18n="services.card4.li2">Микросервисы и внутренние панели</li>
+                <li data-i18n="services.card4.li3">Готовность к масштабированию</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cases / Gallery Slider -->
+    <section class="section-spacing" id="cases">
+      <div class="container">
+        <div class="section-header text-center fade-in-on-scroll">
+          <h2 data-i18n="cases.title">Примеры моих работ</h2>
+          <p data-i18n="cases.subtitle">
+            Ниже — выборка реальных проектов: сайты, лендинги, Telegram‑боты и мини‑приложения.
+          </p>
+        </div>
+        <div class="cases-slider">
+          <div class="cases-slide active" style="background-image: url('./R.jpg')">
+            <h3 data-i18n="cases.slide1">Лендинг для IT‑сервиса</h3>
+          </div>
+          <div class="cases-slide" style="background-image: url('./R.jpg')">
+            <h3 data-i18n="cases.slide2">Telegram‑бот для продаж</h3>
+          </div>
+          <div class="cases-slide" style="background-image: url('./R.jpg')">
+            <h3 data-i18n="cases.slide3">Парсер и аналитика данных</h3>
+          </div>
+          <div class="cases-slide" style="background-image: url('./R.jpg')">
+            <h3 data-i18n="cases.slide4">Mini App внутри Telegram</h3>
+          </div>
+          <div class="cases-slide" style="background-image: url('./R.jpg')">
+            <h3 data-i18n="cases.slide5">CRM‑панель для команды</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Works Horizontal Scroll -->
+    <section class="our-works-section" id="our-works">
+      <div class="our-works-pin">
+        <div class="our-works-progress-bar"></div>
+        <div class="our-works-progress-counter">
+          <span class="our-works-progress-value">0</span><span>%</span>
+        </div>
+        <div class="our-works-track">
+          <!-- 1 -->
+          <section class="our-works-panel our-works-intro">
+            <div class="our-works-intro-inner">
+              <h2 class="our-works-kicker">Наши работы</h2>
+              <h3 class="our-works-title">
+                Делаем цифровые продукты, которые<br />
+                выглядят дорого и приносят результат
+              </h3>
+              <p class="our-works-text">
+                Ниже — несколько кейсов. Листайте горизонтально скроллом, чтобы увидеть, как мы комбинируем
+                дизайн, анимации и аккуратную верстку под задачи бизнеса.
+              </p>
+            </div>
+          </section>
+
+          <!-- 2: Теплый мастер -->
+          <section class="our-works-panel our-works-project">
+            <img src="./img/1.jpg" alt="Теплый мастер - Telegram бот" />
+            <div class="our-works-overlay">
+              <div class="our-works-content">
+                <span class="our-works-type">Telegram Бот</span>
+                <h3 class="our-works-project-title">Теплый мастер</h3>
+                <p class="our-works-project-desc">
+                  Бот для записи на остекление балконов с галереей работ, админ‑панелью для владельца и группой для
+                  уведомлений. Отслеживание источников лидов: реклама или органический трафик.
+                </p>
+                <a href="https://t.me/teplo_nabalkone_bot" target="_blank" class="our-works-link">
+                  Открыть бота →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3: Grip&Go -->
+          <section class="our-works-panel our-works-project">
+            <img src="./img/2.jpg" alt="Grip&Go - Telegram Mini App" />
+            <div class="our-works-overlay">
+              <div class="our-works-content">
+                <span class="our-works-type">Telegram Mini App</span>
+                <h3 class="our-works-project-title">Grip&Go</h3>
+                <p class="our-works-project-desc">
+                  Магазин скальной обуви и снаряжения с корзиной, рейтингом пользователей и историей заказов.
+                  Бонусная система скидок для постоянных клиентов.
+                </p>
+                <a href="https://t.me/gripandgo_bot" target="_blank" class="our-works-link">
+                  Открыть приложение →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4: TurboMMR -->
+          <section class="our-works-panel our-works-project">
+            <img src="./img/3.jpg" alt="TurboMMR - Telegram Mini App" />
+            <div class="our-works-overlay">
+              <div class="our-works-content">
+                <span class="our-works-type">Telegram Mini App</span>
+                <h3 class="our-works-project-title">TurboMMR (Dota 2)</h3>
+                <p class="our-works-project-desc">
+                  Приложение для отслеживания рейтинга в турбо‑режиме Dota 2. Собственная система рейтинга и
+                  статистика для игроков.
+                </p>
+                <a href="https://t.me/d2turbommr_bot" target="_blank" class="our-works-link">
+                  Открыть приложение →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5: SPAYKA49 -->
+          <section class="our-works-panel our-works-project">
+            <img src="./img/4.jpg" alt="SPAYKA49 - Telegram бот" />
+            <div class="our-works-overlay">
+              <div class="our-works-content">
+                <span class="our-works-type">Telegram Бот</span>
+                <h3 class="our-works-project-title">SPAYKA49</h3>
+                <p class="our-works-project-desc">
+                  Бот для записи в коворкинг для тату‑мастеров. Справочная информация, связь с админом, галерея мест.
+                  Умная система слотов с выбором даты, времени и продолжительности сессии.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6: krakhotkina.ru -->
+          <section class="our-works-panel our-works-project">
+            <img src="./img/5.jpg" alt="krakhotkina.ru - сайт" />
+            <div class="our-works-overlay">
+              <div class="our-works-content">
+                <span class="our-works-type">Сайт</span>
+                <h3 class="our-works-project-title">krakhotkina.ru</h3>
+                <p class="our-works-project-desc">
+                  Сайт CEO кадровой компании «МАКПЕРСОНАЛ». Помогает пользователям записаться на консультацию или
+                  приобрести услугу для работы с профессионалом.
+                </p>
+                <a href="https://krakhotkina.ru" target="_blank" class="our-works-link">
+                  Открыть сайт →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7: makpersonal.ru -->
+          <section class="our-works-panel our-works-project">
+            <img src="./img/6.jpg" alt="makpersonal.ru - сайт" />
+            <div class="our-works-overlay">
+              <div class="our-works-content">
+                <span class="our-works-type">Сайт</span>
+                <h3 class="our-works-project-title">makpersonal.ru</h3>
+                <p class="our-works-project-desc">
+                  Платформа для заявок работодателям и соискателям. Помощь с трудоустройством и решение кадровых
+                  проблем через удобный интерфейс.
+                </p>
+                <a href="https://makpersonal.ru" target="_blank" class="our-works-link">
+                  Открыть сайт →
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8: RENATL-FORKLIFT -->
+          <section class="our-works-panel our-works-project">
+            <img src="./img/7.jpg" alt="RENATL-FORKLIFT - Telegram Mini App" />
+            <div class="our-works-overlay">
+              <div class="our-works-content">
+                <span class="our-works-type">Telegram Mini App</span>
+                <h3 class="our-works-project-title">RENATL-FORKLIFT</h3>
+                <p class="our-works-project-desc">
+                  Приложение для аренды складской техники. В боте можно сдать свою технику в аренду. Подключен эквайринг
+                  для оплаты пользовательского абонемента.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8 -->
+          <section class="our-works-panel our-works-outro">
+            <div class="our-works-outro-inner">
+              <h3>Хотите посмотреть кейс под вашу нишу?</h3>
+              <p>
+                Напишите в Telegram — пришлю живые примеры, близкие к вашему продукту, и коротко расскажу, что
+                именно дало результат.
+              </p>
+              <a
+                href="https://t.me/your_telegram"
+                target="_blank"
+                class="btn btn-accent btn-lg our-works-btn"
+              >
+                Запросить кейсы в Telegram
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section-spacing" id="process">
+      <div class="container">
+        <div class="section-header text-center fade-in-on-scroll">
+          <h2 data-i18n="process.title">Как мы будем работать</h2>
+          <p data-i18n="process.subtitle">
+            Прозрачный процесс, фиксированные этапы и понятные точки контроля —
+            чтобы вы всегда понимали, что происходит с проектом.
+          </p>
+        </div>
+        <div class="row g-4 process-row">
+          <div class="col-md-3 fade-in-on-scroll">
+            <div class="step-card">
+              <span class="step-number">01</span>
+              <h3 data-i18n="process.step1.title">Созвон или переписка</h3>
+              <p data-i18n="process.step1.text">
+                Кратко обсуждаем задачу, цели и ограничения по срокам и бюджету.
+                Если нужно — помогаю упаковать идею в чёткое ТЗ.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 fade-in-on-scroll">
+            <div class="step-card">
+              <span class="step-number">02</span>
+              <h3 data-i18n="process.step2.title">Архитектура и оценка</h3>
+              <p data-i18n="process.step2.text">
+                Предлагаю 1–2 варианта реализации с описанием стеков, сроков и стоимости.
+                Согласуем план работ и формат взаимодействия.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 fade-in-on-scroll">
+            <div class="step-card">
+              <span class="step-number">03</span>
+              <h3 data-i18n="process.step3.title">Разработка и тесты</h3>
+              <p data-i18n="process.step3.text">
+                Реализую фичи небольшими итерациями, показываю промежуточные результаты.
+                Пишу понятный код и документацию.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 fade-in-on-scroll">
+            <div class="step-card">
+              <span class="step-number">04</span>
+              <h3 data-i18n="process.step4.title">Запуск и поддержка</h3>
+              <p data-i18n="process.step4.text">
+                Помогаю с выкладкой, настройками домена, хостинга и мониторинга.
+                При необходимости остаюсь на поддержке и развитии.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section-spacing" id="benefits">
+      <div class="container">
+        <div class="section-header text-center fade-in-on-scroll">
+          <h2 data-i18n="benefits.title">Почему со мной комфортно работать</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 fade-in-on-scroll">
+            <div class="benefit-card">
+              <h3 data-i18n="benefits.card1.title">Всегда на связи</h3>
+              <p data-i18n="benefits.card1.text">
+                Telegram как основной канал, быстрые ответы и прозрачные договорённости.
+                Никаких «пропаданий» на недели.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in-on-scroll">
+            <div class="benefit-card">
+              <h3 data-i18n="benefits.card2.title">Понимаю бизнес‑цели</h3>
+              <p data-i18n="benefits.card2.text">
+                Смотрю на задачу не только как разработчик, но и как продукт:
+                важны метрики, окупаемость и скорость выхода в прод.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in-on-scroll">
+            <div class="benefit-card">
+              <h3 data-i18n="benefits.card3.title">Чистый и поддерживаемый код</h3>
+              <p data-i18n="benefits.card3.text">
+                Структурирую проект по принципам SOLID, закладываю возможность масштабирования
+                и передачи проекта другим разработчикам.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section-spacing section-cta">
+      <div class="container">
+        <div class="cta-block fade-in-on-scroll">
+          <h2 data-i18n="cta.title">Расскажите о своей задаче — предложу решение в течение 24 часов</h2>
+          <p data-i18n="cta.text">
+            Кратко опишите, что хотите получить: сайт, бота, парсер или mini app,
+            и какие результаты вас устроят. В ответ получите концепцию реализации,
+            примерный бюджет и сроки.
+          </p>
+          <div class="d-flex flex-column flex-md-row gap-3 justify-content-center">
+            <a
+              href="https://t.me/your_telegram"
+              target="_blank"
+              class="btn btn-accent btn-lg"
+            >
+              <span data-i18n="cta.btn.telegram">Описать задачу в Telegram</span>
+            </a>
+            <a
+              href="mailto:you@example.com?subject=Проект%20по%20разработке"
+              class="btn btn-outline-light btn-lg"
+            >
+              <span data-i18n="cta.btn.email">Отправить бриф на почту</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Popup: оставить заявку -->
+  <div class="lead-popup" id="leadPopup" aria-hidden="true">
+    <div class="lead-popup__overlay" id="leadPopupOverlay"></div>
+    <div class="lead-popup__content" role="dialog" aria-modal="true">
+      <button class="lead-popup__close" id="leadPopupClose" aria-label="Закрыть">×</button>
+      <h3 class="lead-popup__title" data-i18n="popup.title">
+        Оставить заявку на проект?
+      </h3>
+      <p class="lead-popup__text" data-i18n="popup.text">
+        Расскажите кратко о задаче — вернусь с предложением по реализации, срокам и бюджету в течение 24 часов.
+      </p>
+      <div class="lead-popup__actions">
+        <a
+          href="https://t.me/your_telegram"
+          target="_blank"
+          class="btn btn-accent lead-popup__btn-primary"
+        >
+          <span data-i18n="popup.btn.request">Оставить заявку в Telegram</span>
+        </a>
+        <button
+          type="button"
+          class="btn btn-outline-light lead-popup__btn-secondary"
+          id="leadPopupCasesBtn"
+        >
+          <span data-i18n="popup.btn.cases">Посмотреть мои работы</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+          <span class="small text-muted" data-i18n="footer.rights">
+            © 2026 BogDev.studio. Все права защищены.
+          </span>
+          <a href="#top" class="small text-muted text-decoration-none" data-i18n="footer.up">
+            Вернуться наверх
+      </a>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Three.js и скрипт градиента -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="./interactive-liquid-gradient-using-three-js/dist/script.js"></script>
+
+  <!-- Основной скрипт сайта -->
+  <script src="./assets/js/main.js"></script>
+</body>
+
+</html>
+
