@@ -10,20 +10,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI",
     sans-serif;
   color: #f5f7ff;
-}
-
-/* Перекрываем скрытие курсора из градиента */
-body {
   cursor: default;
-}
-
-/* Единый шрифт по всему сайту */
-body,
-button,
-input,
-textarea {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI",
-    sans-serif;
 }
 
 /* Переопределяем шрифт заголовков/элементов, заданный в градиенте */
@@ -35,10 +22,7 @@ textarea {
 .section-header h2,
 .hero-title,
 .hero-subtitle,
-.info-card h3,
-.case-card h3,
-.step-card h3,
-.benefit-card h3,
+.glass-card h3,
 .cta-block h2 {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI",
     sans-serif !important;
@@ -49,9 +33,6 @@ textarea {
   --lg-highlight: rgba(255, 255, 255, 0.65);
   --lg-text: #ffffff;
   --lg-grey: #9ca3af;
-  --holo-c1: #38bdf8;
-  --holo-c2: #a855f7;
-  --holo-c3: #22c55e;
 }
 
 /* Слой с контентом поверх WebGL */
@@ -361,7 +342,7 @@ body.lang-en .lang-toggle .lang-flag {
 .navbar-brand {
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .text-accent {
@@ -409,19 +390,24 @@ body.lang-en .lang-toggle .lang-flag {
 /* Адаптация для планшетов */
 @media (min-width: 768px) and (max-width: 991.98px) {
   .hero-section {
-    padding: clamp(4rem, 6vw, 5rem) clamp(1.5rem, 4vw, 2rem);
+    padding: 4rem 2rem;
   }
 
   .hero-title {
-    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-size: 2.4rem;
   }
 
   .hero-subtitle {
-    font-size: clamp(1rem, 1.5vw, 1.1rem);
+    font-size: 1.1rem;
+    line-height: 1.65;
   }
 
   .hero-actions .btn {
-    font-size: clamp(0.9rem, 1.3vw, 1rem);
+    font-size: 1rem;
+  }
+
+  .section-header p {
+    font-size: 1.05rem;
   }
 }
 
@@ -442,39 +428,65 @@ body.lang-en .lang-toggle .lang-flag {
   }
 
   .navbar-nav .nav-link {
-    padding-block: 0.35rem;
+    padding-block: 0.5rem;
+    font-size: 0.95rem;
   }
 
   .site-main {
-    padding-top: 82px;
+    padding-top: 72px;
   }
 
+  /* Hero — уменьшаем верхний отступ, чтобы заголовок был виден */
   .hero-section {
-    padding-top: clamp(5.5rem, 12vw, 6rem);
-    padding-bottom: clamp(3rem, 8vw, 4rem);
-    padding-left: clamp(0.75rem, 3vw, 1rem);
-    padding-right: clamp(0.75rem, 3vw, 1rem);
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    min-height: auto;
   }
 
   .hero-content-wrapper {
     width: 100%;
   }
 
+  .hero-badge .badge-pill {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.85rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-top: 0.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-top: 0.75rem;
+    padding: 0;
+  }
+
   .hero-actions {
     flex-direction: column;
-    gap: clamp(0.5rem, 1.5vw, 0.75rem);
+    gap: 0.6rem;
     width: 100%;
+    margin-top: 1.25rem;
   }
 
   .hero-actions .btn {
     width: 100%;
     max-width: 100%;
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
   }
 
   .hero-meta {
     flex-direction: column;
     align-items: center;
-    gap: clamp(0.75rem, 2vw, 1rem);
+    gap: 0.75rem;
+    margin-top: 1.5rem;
   }
 
   .hero-meta .meta-item {
@@ -482,27 +494,101 @@ body.lang-en .lang-toggle .lang-flag {
     max-width: 100%;
   }
 
+  .hero-meta .meta-label {
+    font-size: 0.8rem;
+  }
+
+  .hero-meta .meta-value {
+    font-size: 1rem;
+  }
+
+  /* Секции */
   .section-spacing {
-    padding: clamp(3rem, 7vw, 3.5rem) 0;
+    padding: 3rem 0;
   }
 
   .section-header h2 {
-    font-size: 1.7rem;
+    font-size: 1.6rem;
   }
 
-  .step-card,
-  .benefit-card {
-    padding: 1.25rem 1.1rem;
+  .section-header p {
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
-  .step-card p,
-  .benefit-card p {
+  /* Карточки — крупнее текст */
+  .glass-card {
+    padding: 1.4rem 1.25rem;
+  }
+
+  .glass-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .glass-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .info-list {
+    font-size: 0.95rem;
+  }
+
+  .info-list li + li {
+    margin-top: 0.35rem;
+  }
+
+  /* Шаг — номер */
+  .step-number {
+    width: 2.5rem;
+    height: 2.5rem;
     font-size: 0.9rem;
+  }
+
+  /* CTA */
+  .cta-block {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .cta-block h2 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+  }
+
+  .cta-block p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Cases slider — вертикальный на мобильных */
+  .cases-slider {
+    flex-direction: column;
+    padding: 0;
+    gap: 0.35rem;
+  }
+
+  .cases-slide {
+    height: 56px;
+    margin: 0;
+    border-radius: 12px;
+    flex: none;
+  }
+
+  .cases-slide.active {
+    height: 28vh;
+    flex: none;
+  }
+
+  .cases-slide h3 {
+    font-size: 0.9rem;
+    bottom: 10px;
+    left: 14px;
   }
 }
 
 /* Дополнительная адаптация слайдера работ на средних экранах */
-@media (max-width: 991.98px) {
+@media (min-width: 768px) and (max-width: 991.98px) {
   .cases-slider {
     padding: 0 8px;
   }
@@ -555,11 +641,11 @@ body.lang-en .lang-toggle .lang-flag {
 .hero-badge .badge-pill {
   display: inline-flex;
   align-items: center;
-  padding: clamp(0.3rem, 0.8vw, 0.35rem) clamp(0.7rem, 1.5vw, 0.9rem);
+  padding: 0.35rem 0.9rem;
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.5);
   background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.6));
-  font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: #e5e7eb;
@@ -578,23 +664,23 @@ body.lang-en .lang-toggle .lang-flag {
 }
 
 .hero-subtitle {
-  margin-top: clamp(0.75rem, 1.5vw, 1rem);
+  margin-top: 1rem;
   max-width: min(40rem, 100%);
   color: #e2e8f0;
   text-align: center;
-  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
-  line-height: 1.6;
-  padding: 0 clamp(0.5rem, 2vw, 1rem);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  padding: 0 1rem;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
 
-/* Поддержка зума браузера */
-@media (min-resolution: 1.5dppx) {
+/* Поддержка зума браузера (только десктоп) */
+@media (min-resolution: 1.5dppx) and (min-width: 992px) {
   .hero-title {
     font-size: clamp(1.6rem, 4.5vw + 0.8rem, 3.4rem);
   }
-  
+
   .hero-subtitle {
     font-size: clamp(0.85rem, 1.2vw, 1rem);
   }
@@ -646,8 +732,8 @@ body.lang-en .lang-toggle .lang-flag {
 }
 
 .hero-actions .btn {
-  font-size: clamp(0.875rem, 1.2vw, 1rem);
-  padding: clamp(0.6rem, 1.2vw, 0.75rem) clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: 1rem;
+  padding: 0.75rem 1.75rem;
   white-space: normal;
   flex: 0 1 auto;
   min-width: min-content;
@@ -679,111 +765,17 @@ body.lang-en .lang-toggle .lang-flag {
 
 .hero-meta .meta-label {
   display: block;
-  font-size: clamp(0.7rem, 1vw, 0.8rem);
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: #9ca3af;
-  margin-bottom: clamp(0.2rem, 0.5vw, 0.25rem);
+  margin-bottom: 0.25rem;
 }
 
 .hero-meta .meta-value {
-  font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+  font-size: 0.95rem;
   color: #e5e7eb;
   line-height: 1.5;
-}
-
-.hero-card {
-  border-radius: 1.6rem;
-  padding: 1.75rem 1.6rem;
-  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.38));
-  border: 1px solid rgba(148, 163, 184, 0.6);
-  box-shadow:
-    0 16px 40px rgba(15, 23, 42, 0.9),
-    0 0 40px rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  color: #e5e7eb;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Holographic стиль только для блока «Что можно запустить со мной» */
-.hero-card-holo {
-  transform-style: preserve-3d;
-  animation: hero-float 6s ease-in-out infinite;
-  box-shadow:
-    0 22px 55px rgba(15, 23, 42, 0.95),
-    0 0 60px rgba(56, 189, 248, 0.35);
-}
-
-.hero-card-holo::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  background: linear-gradient(
-    120deg,
-    transparent 18%,
-    var(--holo-c1),
-    var(--holo-c2),
-    var(--holo-c3),
-    transparent 82%
-  );
-  filter: blur(26px);
-  opacity: 0.4;
-  z-index: -1;
-  background-size: 380% 100%;
-  animation: hero-holo 4s linear infinite;
-}
-
-@keyframes hero-holo {
-  to {
-    background-position: 380% 0;
-  }
-}
-
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: rotateX(10deg) rotateY(-8deg) translateY(0);
-  }
-  50% {
-    transform: rotateX(16deg) rotateY(10deg) translateY(-18px);
-  }
-}
-
-.hero-card::before {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  opacity: 0;
-  background: radial-gradient(circle at top, rgba(248, 250, 252, 0.35), transparent 55%);
-  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-  transform: translateY(25%);
-  pointer-events: none;
-}
-
-.hero-card:hover::before {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hero-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.75rem;
-}
-
-.hero-card ul {
-  margin-bottom: 1.2rem;
-  color: #e5e7eb;
-}
-
-.hero-card .small {
-  color: #e5e7eb;
-}
-
-/* Перекрываем bootstrap-стиль muted для текста внутри hero-карточки */
-.hero-card .small.text-muted {
-  color: #e5e7eb !important;
 }
 
 /* Общие секции */
@@ -804,13 +796,12 @@ body.lang-en .lang-toggle .lang-flag {
   max-width: 560px;
   margin: 0.75rem auto 0;
   color: #cbd5f5;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-/* Карточки в стиле liquid glass */
-.info-card,
-.case-card,
-.step-card,
-.benefit-card {
+/* Glass-morphism card (single reusable class) */
+.glass-card {
   position: relative;
   border-radius: 1.5rem;
   padding: 1.6rem 1.4rem;
@@ -825,10 +816,7 @@ body.lang-en .lang-toggle .lang-flag {
   overflow: hidden;
 }
 
-.info-card::before,
-.case-card::before,
-.step-card::before,
-.benefit-card::before {
+.glass-card::before {
   content: "";
   position: absolute;
   inset: -40%;
@@ -839,28 +827,20 @@ body.lang-en .lang-toggle .lang-flag {
   pointer-events: none;
 }
 
-.info-card:hover::before,
-.case-card:hover::before,
-.step-card:hover::before,
-.benefit-card:hover::before {
+.glass-card:hover::before {
   opacity: 1;
   transform: translateY(0);
 }
 
-.info-card h3,
-.case-card h3,
-.step-card h3,
-.benefit-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.35rem;
+.glass-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.45rem;
 }
 
-.info-card p,
-.case-card p,
-.step-card p,
-.benefit-card p {
-  font-size: 0.95rem;
+.glass-card p {
+  font-size: 1rem;
   color: #e5e7eb;
+  line-height: 1.6;
 }
 
 .info-list {
@@ -873,14 +853,6 @@ body.lang-en .lang-toggle .lang-flag {
 
 .info-list li + li {
   margin-top: 0.2rem;
-}
-
-.case-card {
-  border-radius: 1.6rem;
-}
-
-.case-card .info-list.small {
-  font-size: 0.85rem;
 }
 
 /* Процесс */
@@ -960,15 +932,6 @@ body.lang-en .lang-toggle .lang-flag {
   transition: opacity 0.3s ease-in 0.4s;
 }
 
-@media (max-width: 767.98px) {
-  .cases-slider {
-    padding: 0;
-  }
-
-  .cases-slide {
-    height: 50vh;
-  }
-}
 
 .cta-block {
   border-radius: 1.9rem;
@@ -1021,9 +984,8 @@ body.lang-en .lang-toggle .lang-flag {
 
 /* Footer */
 .site-footer {
-  padding: 18px 0 28px;
-  border-top: 1px solid rgba(148, 163, 184, 0.25);
   background: radial-gradient(circle at top, rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.92));
+  border-color: rgba(148, 163, 184, 0.25) !important;
 }
 
 .site-footer span,
@@ -1039,33 +1001,8 @@ body.lang-en .lang-toggle .lang-flag {
   color: #fed7aa;
 }
 
-/* Popup "оставить заявку" */
-.lead-popup {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 1200;
-}
-
-.lead-popup--visible {
-  display: flex;
-}
-
-.lead-popup__overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(4px);
-}
-
-.lead-popup__content {
-  position: relative;
-  z-index: 1;
-  max-width: 420px;
-  width: 92%;
-  padding: 1.75rem 1.5rem 1.5rem;
+/* Bootstrap Modal: glass-style content */
+.lead-modal-content {
   border-radius: 1.5rem;
   background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
   border: 1px solid rgba(248, 113, 22, 0.7);
@@ -1073,51 +1010,6 @@ body.lang-en .lang-toggle .lang-flag {
     0 24px 60px rgba(15, 23, 42, 0.95),
     0 0 60px rgba(248, 113, 22, 0.35);
   color: #e5e7eb;
-}
-
-.lead-popup__title {
-  font-size: 1.3rem;
-  margin-bottom: 0.5rem;
-}
-
-.lead-popup__text {
-  font-size: 0.95rem;
-  color: #cbd5f5;
-  margin-bottom: 1.25rem;
-}
-
-.lead-popup__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.lead-popup__btn-primary,
-.lead-popup__btn-secondary {
-  width: 100%;
-}
-
-.lead-popup__close {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.9rem;
-  border: none;
-  background: transparent;
-  color: #e5e7eb;
-  font-size: 1.4rem;
-  cursor: pointer;
-}
-
-@media (min-width: 768px) {
-  .lead-popup__actions {
-    flex-direction: row;
-  }
-
-  .lead-popup__btn-primary,
-  .lead-popup__btn-secondary {
-    width: auto;
-    min-width: 0;
-  }
 }
 
 /* OUR WORKS — горизонтальный полноэкранный блок на основе infinite-horizontal-scroll-with-progress-tracking */
@@ -1557,6 +1449,14 @@ body.lang-en .lang-toggle .lang-flag {
     padding: 1.5rem;
   }
 
+  .our-works-intro-inner {
+    justify-content: center;
+  }
+
+  .our-works-outro-inner {
+    justify-content: center;
+  }
+
   .our-works-header {
     padding: 1.5rem;
   }
@@ -1584,14 +1484,14 @@ body.lang-en .lang-toggle .lang-flag {
   }
 
   .our-works-progress-counter {
-    right: clamp(0.75rem, 2vw, 1.25rem);
-    bottom: clamp(0.5rem, 1.5vw, 1rem);
-    font-size: clamp(0.75rem, 2vw, 0.85rem);
+    right: 1rem;
+    bottom: 0.75rem;
+    font-size: 0.85rem;
     z-index: 101;
   }
 
   .our-works-progress-value {
-    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    font-size: 1.1rem;
   }
 
   .our-works-progress-bar {
@@ -1625,23 +1525,23 @@ body.lang-en .lang-toggle .lang-flag {
   }
 
   .our-works-type {
-    font-size: clamp(0.65rem, 2vw, 0.7rem);
-    padding: clamp(0.3rem, 1vw, 0.4rem) clamp(0.7rem, 2vw, 0.9rem);
-    margin-bottom: clamp(0.75rem, 2vw, 1rem);
+    font-size: 0.75rem;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 0.75rem;
   }
 
   .our-works-project-title {
-    font-size: clamp(1.4rem, 6vw, 2rem);
+    font-size: 1.6rem;
     line-height: 1.15;
-    margin-bottom: clamp(0.5rem, 1.5vw, 0.75rem);
+    margin-bottom: 0.6rem;
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
 
   .our-works-project-desc {
-    font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+    font-size: 0.95rem;
     line-height: 1.65;
-    margin-bottom: clamp(1rem, 3vw, 1.25rem);
+    margin-bottom: 1rem;
     color: rgba(255, 255, 255, 0.98);
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
     font-weight: 400;
@@ -1649,8 +1549,8 @@ body.lang-en .lang-toggle .lang-flag {
   }
 
   .our-works-link {
-    font-size: clamp(0.85rem, 2.5vw, 0.9rem);
-    padding: clamp(0.7rem, 2vw, 0.85rem) clamp(1.25rem, 4vw, 1.75rem);
+    font-size: 0.95rem;
+    padding: 0.8rem 1.5rem;
     width: 100%;
     max-width: 100%;
     text-align: center;
@@ -1663,7 +1563,7 @@ body.lang-en .lang-toggle .lang-flag {
 /* Очень маленькие экраны */
 @media (max-width: 480px) {
   .our-works-overlay {
-    padding: clamp(1rem, 3vw, 1.5rem) clamp(0.875rem, 2.5vw, 1.25rem);
+    padding: 1rem 0.875rem;
     background: linear-gradient(
       to bottom,
       rgba(0, 0, 0, 0.15) 0%,
@@ -1678,18 +1578,22 @@ body.lang-en .lang-toggle .lang-flag {
   }
 
   .our-works-project-title {
-    font-size: clamp(1.2rem, 5.5vw, 1.8rem);
-    margin-bottom: clamp(0.4rem, 1.2vw, 0.6rem);
+    font-size: 1.35rem;
+    margin-bottom: 0.5rem;
   }
 
   .our-works-project-desc {
-    font-size: clamp(0.8rem, 2.2vw, 0.9rem);
-    margin-bottom: clamp(0.875rem, 2.5vw, 1.125rem);
+    font-size: 0.9rem;
+    margin-bottom: 0.875rem;
   }
 
   .our-works-type {
-    font-size: clamp(0.6rem, 1.8vw, 0.65rem);
-    padding: clamp(0.25rem, 0.8vw, 0.35rem) clamp(0.6rem, 1.8vw, 0.8rem);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .hero-title {
+    font-size: 1.5rem;
   }
 }
 
@@ -1707,27 +1611,4 @@ body.lang-en .lang-toggle .lang-flag {
   transform: translateY(0);
 }
 
-/* Небольшие адаптивные правки */
-@media (max-width: 767.98px) {
-  .hero-section {
-    padding-top: 88px;
-    padding-bottom: 64px;
-  }
-
-  .hero-actions {
-    flex-direction: column;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
-
-  .info-card,
-  .case-card,
-  .step-card,
-  .benefit-card,
-  .cta-block {
-    padding: 1.4rem 1.25rem;
-  }
-}
 

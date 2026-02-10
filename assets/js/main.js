@@ -338,34 +338,19 @@
   applyLang();
 })();
 
-// Popup "оставить заявку" при прокрутке до середины страницы
+// Popup "оставить заявку" при прокрутке до середины страницы (Bootstrap Modal)
 (function initLeadPopup() {
-  const popup = document.getElementById("leadPopup");
-  if (!popup) return;
+  const modalEl = document.getElementById("leadModal");
+  if (!modalEl) return;
 
-  const overlay = document.getElementById("leadPopupOverlay");
-  const closeBtn = document.getElementById("leadPopupClose");
-  const casesBtn = document.getElementById("leadPopupCasesBtn");
+  const modal = new bootstrap.Modal(modalEl);
+  const casesBtn = document.getElementById("leadModalCasesBtn");
 
   const STORAGE_KEY = "leadPopupShown";
 
-  const showPopup = () => {
-    if (popup.classList.contains("lead-popup--visible")) return;
-    popup.classList.add("lead-popup--visible");
-    popup.setAttribute("aria-hidden", "false");
-  };
-
-  const hidePopup = () => {
-    popup.classList.remove("lead-popup--visible");
-    popup.setAttribute("aria-hidden", "true");
-  };
-
-  if (overlay) overlay.addEventListener("click", hidePopup);
-  if (closeBtn) closeBtn.addEventListener("click", hidePopup);
-
   if (casesBtn) {
     casesBtn.addEventListener("click", () => {
-      hidePopup();
+      modal.hide();
       const target = document.querySelector("#cases");
       if (!target) return;
       const headerOffset = document.querySelector(".main-header")?.offsetHeight || 0;
@@ -384,7 +369,7 @@
 
     if (scrollY / docHeight >= 0.5) {
       window.sessionStorage.setItem(STORAGE_KEY, "1");
-      showPopup();
+      modal.show();
       window.removeEventListener("scroll", onScroll);
     }
   };
@@ -413,16 +398,15 @@
   let viewportHeight = window.innerHeight;
   let isActive = false;
 
+  // Активируем галерею когда верх секции на 50% высоты viewport (без пустого пространства)
+  const ACTIVATION_THRESHOLD = 0.5;
+
   const recalc = () => {
     viewportHeight = window.innerHeight;
-    // Используем динамическую высоту для мобильных
     if (window.innerWidth <= 991) {
       viewportHeight = window.innerHeight || window.screen.height;
     }
-    
-    // высоту секции делаем пропорциональной количеству "экранов"
-    // это нужно для правильного расчёта скролла
-    // Добавляем небольшой отступ в конце для плавного перехода к следующему блоку
+
     const sectionHeightValue = panels.length * viewportHeight;
     section.style.height = `${sectionHeightValue}px`;
 
@@ -435,20 +419,21 @@
   const update = () => {
     const scrollY = window.scrollY || window.pageYOffset;
     const rect = section.getBoundingClientRect();
-    
-    // Рассчитываем прогресс скролла внутри секции
-    const scrollProgress = Math.max(0, (scrollY - sectionTop)) / sectionHeight;
+
+    // Смещение — активируем раньше, чтобы не было пустого пространства
+    const activationOffset = viewportHeight * ACTIVATION_THRESHOLD;
+
+    // Прогресс считаем от ранней точки активации
+    const effectiveStart = sectionTop - activationOffset;
+    const effectiveRange = sectionHeight + activationOffset;
+    const scrollProgress = Math.max(0, (scrollY - effectiveStart)) / effectiveRange;
     const progress = clamp(scrollProgress, 0, 1);
-    
-    // Проверяем условия для активации/деактивации
-    const isInViewport = rect.top <= 0 && rect.bottom > viewportHeight * 0.1; // верх достиг верха, низ ещё виден
-    const isAtEnd = progress >= 0.995 || rect.bottom <= viewportHeight * 0.2; // достигли конца или почти доскроллили
-    const isScrolledPast = rect.top > 0; // скроллим обратно вверх
-    
-    // Деактивируем если:
-    // 1. Доскроллили до конца галереи (прогресс ~100%)
-    // 2. Нижняя граница секции почти ушла за верх экрана
-    // 3. Скроллим обратно вверх (верх секции выше верха экрана)
+
+    // Активируем когда верх секции входит в viewport (на 50% высоты экрана)
+    const isInViewport = rect.top <= activationOffset && rect.bottom > viewportHeight * 0.1;
+    const isAtEnd = progress >= 0.995 || rect.bottom <= viewportHeight * 0.2;
+    const isScrolledPast = rect.top > activationOffset;
+
     if (isActive && (isAtEnd || isScrolledPast)) {
       pin.classList.remove("is-active");
       document.body.classList.remove("our-works-active");
@@ -458,8 +443,7 @@
       if (progressValueEl) progressValueEl.textContent = "0";
       return;
     }
-    
-    // Активируем галерею когда верх секции достиг верха экрана и мы не в конце
+
     if (isInViewport && !isActive && !isAtEnd) {
       pin.classList.add("is-active");
       document.body.classList.add("our-works-active");
@@ -470,7 +454,6 @@
       return;
     }
 
-    // Обновляем позицию горизонтального скролла
     const translateX = progress * maxHorizontalScroll;
     track.style.transform = `translateX(-${translateX}px)`;
 

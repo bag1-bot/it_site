@@ -1,16 +1,60 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" dir="ltr">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Разработка сайтов, ботов, парсеров и Telegram Mini Apps</title>
+  <title>BogDev.studio — Разработка сайтов, ботов, парсеров и Telegram Mini Apps</title>
 
-  <!-- Favicon (можно заменить своим) -->
+  <!-- SEO Meta -->
+  <meta name="description" content="BogDev.studio — разработка сайтов, Telegram-ботов, парсеров и Mini Apps под ключ. Быстрый запуск, фиксированные сроки, чистый код. Обсудите проект сегодня." />
+  <meta name="keywords" content="разработка сайтов, Telegram бот, парсер, Telegram Mini App, веб-разработка, лендинг, автоматизация, BogDev" />
+  <meta name="author" content="BogDev.studio" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://bogdev.studio/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BogDev.studio — IT-решения, которые приносят деньги" />
+  <meta property="og:description" content="Разработка сайтов, Telegram-ботов, парсеров и Mini Apps под ключ. Быстрый запуск, фиксированные сроки, чистый код." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bogdev.studio/" />
+  <meta property="og:image" content="https://bogdev.studio/img/og-cover.jpg" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="BogDev.studio" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BogDev.studio — IT-решения, которые приносят деньги" />
+  <meta name="twitter:description" content="Разработка сайтов, Telegram-ботов, парсеров и Mini Apps под ключ." />
+  <meta name="twitter:image" content="https://bogdev.studio/img/og-cover.jpg" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "BogDev.studio",
+    "url": "https://bogdev.studio/",
+    "description": "Разработка сайтов, Telegram-ботов, парсеров и Telegram Mini Apps под ключ.",
+    "serviceType": ["Веб-разработка", "Разработка Telegram-ботов", "Парсинг данных", "Telegram Mini Apps"],
+    "areaServed": "RU",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "url": "https://t.me/your_telegram"
+    }
+  }
+  </script>
+
+  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F15A22'/%3E%3Cstop offset='1' stop-color='%230A0E27'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M18 44L28 18h8l10 26h-7l-2-6H27l-2 6h-7zm11-12h8l-4-12h-.2L29 32z' fill='white'/%3E%3C/svg%3E" />
 
-  <!-- Adobe Fonts: Adelle Sans (замени XXXXXXX на ID своего кита) -->
-  <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css" />
+  <!-- Resource hints -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+  <link rel="dns-prefetch" href="https://flagicons.lipis.dev" />
 
   <!-- Bootstrap -->
   <link
@@ -260,7 +304,7 @@
         </div>
         <div class="row g-4">
           <div class="col-md-6 col-lg-3 fade-in-on-scroll">
-            <div class="info-card">
+            <div class="card glass-card">
               <h3 data-i18n="services.card1.title">Сайты и лендинги</h3>
               <p data-i18n="services.card1.text">
                 Быстрые и адаптивные сайты на современных технологиях. Упор на конверсию,
@@ -274,7 +318,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-3 fade-in-on-scroll">
-            <div class="info-card">
+            <div class="card glass-card">
               <h3 data-i18n="services.card2.title">Telegram‑боты</h3>
               <p data-i18n="services.card2.text">
                 Боты, которые реально разгружают команду: заявки, оплаты, уведомления,
@@ -288,7 +332,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-3 fade-in-on-scroll">
-            <div class="info-card">
+            <div class="card glass-card">
               <h3 data-i18n="services.card3.title">Парсеры и автоматизация</h3>
               <p data-i18n="services.card3.text">
                 Сбор данных, мониторинг конкурентов, отчёты и уведомления —
@@ -302,7 +346,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-3 fade-in-on-scroll">
-            <div class="info-card">
+            <div class="card glass-card">
               <h3 data-i18n="services.card4.title">Telegram Mini Apps</h3>
               <p data-i18n="services.card4.text">
                 Лёгкие web‑приложения внутри Telegram с нативным UX:
@@ -373,7 +417,7 @@
 
           <!-- 2: Теплый мастер -->
           <section class="our-works-panel our-works-project">
-            <img src="./img/1.jpg" alt="Теплый мастер - Telegram бот" />
+            <img src="./img/1.jpg" alt="Теплый мастер - Telegram бот" loading="lazy" />
             <div class="our-works-overlay">
               <div class="our-works-content">
                 <span class="our-works-type">Telegram Бот</span>
@@ -391,7 +435,7 @@
 
           <!-- 3: Grip&Go -->
           <section class="our-works-panel our-works-project">
-            <img src="./img/2.jpg" alt="Grip&Go - Telegram Mini App" />
+            <img src="./img/2.jpg" alt="Grip&Go - Telegram Mini App" loading="lazy" />
             <div class="our-works-overlay">
               <div class="our-works-content">
                 <span class="our-works-type">Telegram Mini App</span>
@@ -409,7 +453,7 @@
 
           <!-- 4: TurboMMR -->
           <section class="our-works-panel our-works-project">
-            <img src="./img/3.jpg" alt="TurboMMR - Telegram Mini App" />
+            <img src="./img/3.jpg" alt="TurboMMR - Telegram Mini App" loading="lazy" />
             <div class="our-works-overlay">
               <div class="our-works-content">
                 <span class="our-works-type">Telegram Mini App</span>
@@ -427,7 +471,7 @@
 
           <!-- 5: SPAYKA49 -->
           <section class="our-works-panel our-works-project">
-            <img src="./img/4.jpg" alt="SPAYKA49 - Telegram бот" />
+            <img src="./img/4.jpg" alt="SPAYKA49 - Telegram бот" loading="lazy" />
             <div class="our-works-overlay">
               <div class="our-works-content">
                 <span class="our-works-type">Telegram Бот</span>
@@ -445,7 +489,7 @@
 
           <!-- 6: krakhotkina.ru -->
           <section class="our-works-panel our-works-project">
-            <img src="./img/5.jpg" alt="krakhotkina.ru - сайт" />
+            <img src="./img/5.jpg" alt="krakhotkina.ru - сайт" loading="lazy" />
             <div class="our-works-overlay">
               <div class="our-works-content">
                 <span class="our-works-type">Сайт</span>
@@ -463,7 +507,7 @@
 
           <!-- 7: makpersonal.ru -->
           <section class="our-works-panel our-works-project">
-            <img src="./img/6.jpg" alt="makpersonal.ru - сайт" />
+            <img src="./img/6.jpg" alt="makpersonal.ru - сайт" loading="lazy" />
             <div class="our-works-overlay">
               <div class="our-works-content">
                 <span class="our-works-type">Сайт</span>
@@ -481,7 +525,7 @@
 
           <!-- 8: RENTAL-FORKLIFT -->
           <section class="our-works-panel our-works-project">
-            <img src="./img/7.jpg" alt="RENTAL-FORKLIFT - Telegram Mini App" />
+            <img src="./img/7.jpg" alt="RENTAL-FORKLIFT - Telegram Mini App" loading="lazy" />
             <div class="our-works-overlay">
               <div class="our-works-content">
                 <span class="our-works-type">Telegram Mini App</span>
@@ -530,7 +574,7 @@
         </div>
         <div class="row g-4 process-row">
           <div class="col-md-3 fade-in-on-scroll">
-            <div class="step-card">
+            <div class="card glass-card step-card">
               <span class="step-number">01</span>
               <h3 data-i18n="process.step1.title">Созвон или переписка</h3>
               <p data-i18n="process.step1.text">
@@ -540,7 +584,7 @@
             </div>
           </div>
           <div class="col-md-3 fade-in-on-scroll">
-            <div class="step-card">
+            <div class="card glass-card step-card">
               <span class="step-number">02</span>
               <h3 data-i18n="process.step2.title">Архитектура и оценка</h3>
               <p data-i18n="process.step2.text">
@@ -550,7 +594,7 @@
             </div>
           </div>
           <div class="col-md-3 fade-in-on-scroll">
-            <div class="step-card">
+            <div class="card glass-card step-card">
               <span class="step-number">03</span>
               <h3 data-i18n="process.step3.title">Разработка и тесты</h3>
               <p data-i18n="process.step3.text">
@@ -560,7 +604,7 @@
             </div>
           </div>
           <div class="col-md-3 fade-in-on-scroll">
-            <div class="step-card">
+            <div class="card glass-card step-card">
               <span class="step-number">04</span>
               <h3 data-i18n="process.step4.title">Запуск и поддержка</h3>
               <p data-i18n="process.step4.text">
@@ -581,7 +625,7 @@
         </div>
         <div class="row g-4">
           <div class="col-md-4 fade-in-on-scroll">
-            <div class="benefit-card">
+            <div class="card glass-card benefit-card">
               <h3 data-i18n="benefits.card1.title">Всегда на связи</h3>
               <p data-i18n="benefits.card1.text">
                 Telegram как основной канал, быстрые ответы и прозрачные договорённости.
@@ -590,7 +634,7 @@
             </div>
           </div>
           <div class="col-md-4 fade-in-on-scroll">
-            <div class="benefit-card">
+            <div class="card glass-card benefit-card">
               <h3 data-i18n="benefits.card2.title">Понимаю бизнес‑цели</h3>
               <p data-i18n="benefits.card2.text">
                 Смотрю на задачу не только как разработчик, но и как продукт:
@@ -599,7 +643,7 @@
             </div>
           </div>
           <div class="col-md-4 fade-in-on-scroll">
-            <div class="benefit-card">
+            <div class="card glass-card benefit-card">
               <h3 data-i18n="benefits.card3.title">Чистый и поддерживаемый код</h3>
               <p data-i18n="benefits.card3.text">
                 Структурирую проект по принципам SOLID, закладываю возможность масштабирования
@@ -641,37 +685,42 @@
     </section>
   </main>
 
-  <!-- Popup: оставить заявку -->
-  <div class="lead-popup" id="leadPopup" aria-hidden="true">
-    <div class="lead-popup__overlay" id="leadPopupOverlay"></div>
-    <div class="lead-popup__content" role="dialog" aria-modal="true">
-      <button class="lead-popup__close" id="leadPopupClose" aria-label="Закрыть">×</button>
-      <h3 class="lead-popup__title" data-i18n="popup.title">
-        Оставить заявку на проект?
-      </h3>
-      <p class="lead-popup__text" data-i18n="popup.text">
-        Расскажите кратко о задаче — вернусь с предложением по реализации, срокам и бюджету в течение 24 часов.
-      </p>
-      <div class="lead-popup__actions">
-        <a
-          href="https://t.me/your_telegram"
-          target="_blank"
-          class="btn btn-accent lead-popup__btn-primary"
-        >
-          <span data-i18n="popup.btn.request">Оставить заявку в Telegram</span>
-        </a>
-        <button
-          type="button"
-          class="btn btn-outline-light lead-popup__btn-secondary"
-          id="leadPopupCasesBtn"
-        >
-          <span data-i18n="popup.btn.cases">Посмотреть мои работы</span>
-        </button>
+  <!-- Popup: оставить заявку (Bootstrap Modal) -->
+  <div class="modal fade" id="leadModal" tabindex="-1" aria-labelledby="leadModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content lead-modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title" id="leadModalLabel" data-i18n="popup.title">
+            Оставить заявку на проект?
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-3" data-i18n="popup.text" style="color: #cbd5f5;">
+            Расскажите кратко о задаче — вернусь с предложением по реализации, срокам и бюджету в течение 24 часов.
+          </p>
+        </div>
+        <div class="modal-footer border-0 pt-0 d-flex flex-column flex-md-row gap-2">
+          <a
+            href="https://t.me/your_telegram"
+            target="_blank"
+            class="btn btn-accent w-100 w-md-auto"
+          >
+            <span data-i18n="popup.btn.request">Оставить заявку в Telegram</span>
+          </a>
+          <button
+            type="button"
+            class="btn btn-outline-light w-100 w-md-auto"
+            id="leadModalCasesBtn"
+          >
+            <span data-i18n="popup.btn.cases">Посмотреть мои работы</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <footer class="site-footer footer">
+  <footer class="site-footer py-3 border-top">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
           <span class="small text-muted" data-i18n="footer.rights">
             © 2026 BogDev.studio. Все права защищены.
