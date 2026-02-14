@@ -843,6 +843,23 @@ body.lang-en .lang-toggle .lang-flag {
   line-height: 1.6;
 }
 
+.about-card {
+  padding: 2rem 1.75rem;
+}
+
+.about-card__text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.section-header__lead {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  margin-bottom: 0;
+}
+
 .info-list {
   margin: 0.75rem 0 0;
   padding-left: 0;

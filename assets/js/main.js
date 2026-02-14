@@ -108,31 +108,36 @@
 
   const translations = {
     ru: {
+      "nav.about": "О нас",
       "nav.services": "Услуги",
       "nav.cases": "Кейсы",
       "nav.process": "Как работаем",
       "nav.benefits": "Преимущества",
       "nav.telegram": "Написать в Telegram",
       "hero.badge": "Сайты • Боты • Парсеры • Telegram Mini Apps",
-      "hero.title": "Разрабатываю IT‑решения, которые приносят деньги, а не проблемы",
+      "hero.title": "Разрабатываем IT‑решения, которые приносят деньги, а не проблемы",
       "hero.subtitle":
-        "Помогаю предпринимателям и продуктовым командам быстро запускать рабочие сервисы: от лендингов и внутренних CRM до Telegram‑ботов, парсеров и mini apps. Без «пропаданий» и бесконечных правок.",
+        "Помогаем предпринимателям и продуктовым командам быстро запускать рабочие сервисы: от лендингов и внутренних CRM до Telegram‑ботов, парсеров и mini apps. Без «пропаданий» и бесконечных правок.",
       "hero.cta.telegram": "Обсудить задачу в Telegram",
       "hero.cta.email": "Написать на почту",
       "hero.meta1.label": "В срок",
-      "hero.meta1.value": "фиксирую дедлайны и SLA по связи",
+      "hero.meta1.value": "фиксируем дедлайны и SLA по связи",
       "hero.meta2.label": "Под ключ",
       "hero.meta2.value": "от идеи и прототипа до запуска и поддержки",
-      "hero.card.title": "Что можно запустить со мной",
+      "hero.card.title": "Что можно запустить с нами",
       "hero.card.li1": "• Лендинги и многостраничные сайты под ваши задачи",
       "hero.card.li2": "• Telegram‑боты для продаж, поддержки и автоматизации",
       "hero.card.li3": "• Парсеры и скраперы для данных и аналитики",
       "hero.card.li4": "• Telegram Mini Apps с нативным UX",
       "hero.card.text":
-        "Расскажите, какой результат нужен, — предложу 1–2 понятных варианта реализации с бюджетом и сроками.",
-      "services.title": "Что я делаю",
+        "Расскажите, какой результат нужен, — предложим 1–2 понятных варианта реализации с бюджетом и сроками.",
+      "about.title": "О нас",
+      "about.subtitle": "Команда, которая превращает идеи в работающие продукты",
+      "about.text":
+        "Мы — команда разработчиков с опытом более 5 лет. Высококвалифицированные специалисты в веб‑разработке, Telegram‑ботах и автоматизации. Работаем на рынке не первый год: за плечами десятки запущенных проектов — от лендингов и корпоративных сайтов до ботов и mini apps.\n\nДелаем не «как получится», а под ваши цели и сроки: прозрачная оценка, фиксированные этапы и результат, которым можно пользоваться. Пишем чистый код, документируем решения и остаёмся на связи после запуска.",
+      "services.title": "Что мы делаем",
       "services.subtitle":
-        "Объединяю разработку, продуктовое мышление и автоматизацию, чтобы вы получали понятный и измеримый результат.",
+        "Объединяем разработку, продуктовое мышление и автоматизацию, чтобы вы получали понятный и измеримый результат.",
       "services.card1.title": "Сайты и лендинги",
       "services.card1.text":
         "Быстрые и адаптивные сайты на современных технологиях. Упор на конверсию, понятную структуру и скорость загрузки.",
@@ -157,7 +162,7 @@
       "services.card4.li1": "Mini apps под ваши процессы",
       "services.card4.li2": "Микросервисы и внутренние панели",
       "services.card4.li3": "Готовность к масштабированию",
-      "cases.title": "Примеры моих работ",
+      "cases.title": "Примеры наших работ",
       "cases.subtitle":
         "Ниже — выборка реальных проектов: сайты, лендинги, Telegram‑боты и мини‑приложения.",
       "cases.slide1": "Лендинг для IT‑сервиса",
@@ -170,54 +175,55 @@
         "Прозрачный процесс, фиксированные этапы и понятные точки контроля — чтобы вы всегда понимали, что происходит с проектом.",
       "process.step1.title": "Созвон или переписка",
       "process.step1.text":
-        "Кратко обсуждаем задачу, цели и ограничения по срокам и бюджету. Если нужно — помогаю упаковать идею в чёткое ТЗ.",
+        "Кратко обсуждаем задачу, цели и ограничения по срокам и бюджету. Если нужно — поможем упаковать идею в чёткое ТЗ.",
       "process.step2.title": "Архитектура и оценка",
       "process.step2.text":
-        "Предлагаю 1–2 варианта реализации с описанием стеков, сроков и стоимости. Согласуем план работ и формат взаимодействия.",
+        "Предлагаем 1–2 варианта реализации с описанием стеков, сроков и стоимости. Согласуем план работ и формат взаимодействия.",
       "process.step3.title": "Разработка и тесты",
       "process.step3.text":
-        "Реализую фичи небольшими итерациями, показываю промежуточные результаты. Пишу понятный код и документацию.",
+        "Реализуем фичи небольшими итерациями, показываем промежуточные результаты. Пишем понятный код и документацию.",
       "process.step4.title": "Запуск и поддержка",
       "process.step4.text":
-        "Помогаю с выкладкой, настройками домена, хостинга и мониторинга. При необходимости остаюсь на поддержке и развитии.",
-      "benefits.title": "Почему со мной комфортно работать",
+        "Помогаем с выкладкой, настройками домена, хостинга и мониторинга. При необходимости остаёмся на поддержке и развитии.",
+      "benefits.title": "Почему с нами комфортно работать",
       "benefits.card1.title": "Всегда на связи",
       "benefits.card1.text":
         "Telegram как основной канал, быстрые ответы и прозрачные договорённости. Никаких «пропаданий» на недели.",
-      "benefits.card2.title": "Понимаю бизнес‑цели",
+      "benefits.card2.title": "Понимаем бизнес‑цели",
       "benefits.card2.text":
-        "Смотрю на задачу не только как разработчик, но и как продукт: важны метрики, окупаемость и скорость выхода в прод.",
+        "Смотрим на задачу не только как разработчики, но и как продукт: важны метрики, окупаемость и скорость выхода в прод.",
       "benefits.card3.title": "Чистый и поддерживаемый код",
       "benefits.card3.text":
-        "Структурирую проект по принципам SOLID, закладываю возможность масштабирования и передачи проекта другим разработчикам.",
-      "cta.title": "Расскажите о своей задаче — предложу решение в течение 24 часов",
+        "Структурируем проект по принципам SOLID, закладываем возможность масштабирования и передачи проекта другим разработчикам.",
+      "cta.title": "Расскажите о своей задаче — предложим решение в течение 24 часов",
       "cta.text":
         "Кратко опишите, что хотите получить: сайт, бота, парсер или mini app, и какие результаты вас устроят. В ответ получите концепцию реализации, примерный бюджет и сроки.",
       "cta.btn.telegram": "Описать задачу в Telegram",
       "cta.btn.email": "Отправить бриф на почту",
       "popup.title": "Оставить заявку на проект?",
       "popup.text":
-        "Расскажите кратко о задаче — вернусь с предложением по реализации, срокам и бюджету в течение 24 часов.",
+        "Расскажите кратко о задаче — вернёмся с предложением по реализации, срокам и бюджету в течение 24 часов.",
       "popup.btn.telegram": "Оставить заявку в Telegram",
       "popup.btn.email": "Отправить бриф на почту",
-      "popup.btn.cases": "Посмотреть мои работы",
-      "footer.rights": "© 2026 BogDev.studio. Все права защищены.",
+      "popup.btn.cases": "Посмотреть наши работы",
+      "footer.rights": "© 2026 Aiogram.studio. Все права защищены.",
       "footer.up": "Вернуться наверх"
     },
     en: {
+      "nav.about": "About us",
       "nav.services": "Services",
       "nav.cases": "Work examples",
       "nav.process": "Process",
-      "nav.benefits": "Why me",
+      "nav.benefits": "Why us",
       "nav.telegram": "Write in Telegram",
       "hero.badge": "Websites • Bots • Parsers • Telegram Mini Apps",
-      "hero.title": "I build IT solutions that make money, not problems",
+      "hero.title": "We build IT solutions that make money, not problems",
       "hero.subtitle":
-        "I help entrepreneurs and product teams launch working services fast: from landing pages and internal CRMs to Telegram bots, parsers and mini apps. No disappearing, no endless revisions.",
+        "We help entrepreneurs and product teams launch working services fast: from landing pages and internal CRMs to Telegram bots, parsers and mini apps. No disappearing, no endless revisions.",
       "hero.cta.telegram": "Discuss your project in Telegram",
       "hero.cta.email": "Email brief",
       "hero.meta1.label": "On time",
-      "hero.meta1.value": "I commit to deadlines and clear SLAs for communication",
+      "hero.meta1.value": "We commit to deadlines and clear SLAs for communication",
       "hero.meta2.label": "End‑to‑end",
       "hero.meta2.value": "From idea and prototype to launch and ongoing support",
       "hero.card.title": "What we can launch together",
@@ -226,10 +232,14 @@
       "hero.card.li3": "• Parsers and scrapers for data and analytics",
       "hero.card.li4": "• Telegram Mini Apps with native UX",
       "hero.card.text":
-        "Tell me what result you need — I’ll propose 1–2 clear implementation options with budget and timelines.",
-      "services.title": "What I do",
+        "Tell us what result you need — we'll propose 1–2 clear implementation options with budget and timelines.",
+      "about.title": "About us",
+      "about.subtitle": "A team that turns ideas into working products",
+      "about.text":
+        "We are a development team with more than 5 years of experience. Highly qualified specialists in web development, Telegram bots and automation. We've been on the market for years: dozens of launched projects — from landing pages and corporate sites to bots and mini apps.\n\nWe deliver to your goals and deadlines: transparent estimates, clear milestones and a result you can actually use. We write clean code, document our work and stay in touch after launch.",
+      "services.title": "What we do",
       "services.subtitle":
-        "I combine development, product thinking and automation so you get clear, measurable results.",
+        "We combine development, product thinking and automation so you get clear, measurable results.",
       "services.card1.title": "Websites and landing pages",
       "services.card1.text":
         "Fast, responsive websites built on modern tech. Focus on conversion, clear structure and load speed.",
@@ -270,23 +280,23 @@
         "We briefly discuss goals, constraints and timelines. If needed, I help turn the idea into a clear spec.",
       "process.step2.title": "Architecture and estimate",
       "process.step2.text":
-        "I suggest 1–2 implementation options with stack, scope and timing. We agree on a plan and collaboration format.",
+        "We suggest 1–2 implementation options with stack, scope and timing. We agree on a plan and collaboration format.",
       "process.step3.title": "Development and testing",
       "process.step3.text":
-        "I ship features in small iterations, showing interim results. I write clean, well‑documented code.",
+        "We ship features in small iterations, showing interim results. We write clean, well‑documented code.",
       "process.step4.title": "Launch and support",
       "process.step4.text":
-        "I help with deployment, domain, hosting and monitoring. If needed, I stay on for support and further growth.",
-      "benefits.title": "Why it’s comfortable to work with me",
+        "We help with deployment, domain, hosting and monitoring. If needed, we stay on for support and further growth.",
+      "benefits.title": "Why it’s comfortable to work with us",
       "benefits.card1.title": "Always in touch",
       "benefits.card1.text":
         "Telegram as the main channel, fast responses and clear agreements. No disappearing for weeks.",
-      "benefits.card2.title": "I understand business goals",
+      "benefits.card2.title": "We understand business goals",
       "benefits.card2.text":
-        "I look at the task not only as a developer but as a product person: metrics, ROI and time‑to‑market matter.",
+        "We look at the task not only as developers but as a product team: metrics, ROI and time‑to‑market matter.",
       "benefits.card3.title": "Clean, maintainable code",
       "benefits.card3.text":
-        "I structure the project following SOLID principles, making it ready to scale and easy to hand over to other developers.",
+        "We structure the project following SOLID principles, making it ready to scale and easy to hand over to other developers.",
       "cta.title": "Tell me about your project — I’ll suggest a solution within 24 hours",
       "cta.text":
         "Briefly describe what you want to get: a website, bot, parser or mini app, and what result will suit you. In return you’ll get a concept, rough budget and timelines.",
@@ -297,8 +307,8 @@
         "Tell me briefly about your task — I’ll get back with a proposal, timeline and rough budget within 24 hours.",
       "popup.btn.telegram": "Leave a request in Telegram",
       "popup.btn.email": "Send a brief by email",
-      "popup.btn.cases": "View my work",
-      "footer.rights": "© 2026 BogDev.studio. All rights reserved.",
+      "popup.btn.cases": "View our work",
+      "footer.rights": "© 2026 Aiogram.studio. All rights reserved.",
       "footer.up": "Back to top"
     }
   };
